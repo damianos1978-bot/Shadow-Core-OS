@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "D-Core Shadow Admin OS"
+version = "1.0.0"
+id = "artifacts/dcore-shadow-admin"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21402
+
+[services.development]
+run = "pnpm --filter @workspace/dcore-shadow-admin run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/dcore-shadow-admin", "run", "build" ]
+publicDir = "artifacts/dcore-shadow-admin/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21402"
+BASE_PATH = "/"
