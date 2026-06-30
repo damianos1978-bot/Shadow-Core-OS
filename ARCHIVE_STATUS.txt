@@ -1,0 +1,21 @@
+ARCHIVE_STATUS: ARCHIVED
+PROJECT: D-Core Shadow Admin OS v0.9.4-SHADOW
+ARCHIVED_DATE: 2026-06-30
+ARCHIVED_BY: Migration process
+
+STATUS: EXTRACTED_AND_ARCHIVED
+STATUS: MIGRATION_COMPLETED
+DEVELOPMENT: PERMANENTLY STOPPED
+
+WORKFLOWS_TO_STOP:
+  - artifacts/dcore-shadow-admin: web
+  - artifacts/api-server: API Server
+
+REASON: Prototype phase complete. All reusable assets extracted to
+migration-package/. Live data exported to migration/. Full archive
+in dcore-shadow-admin-os_migration.zip.
+
+REACTIVATION_CONDITION: Only if D-Core requires standalone operational
+management panel separate from Content Automation Hub.
+
+NEXT_ACTIVE_PROJECT: Content Automation Hub (to be created)

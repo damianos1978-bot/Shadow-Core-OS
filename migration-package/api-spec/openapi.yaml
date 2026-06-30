@@ -1,0 +1,2062 @@
+openapi: 3.1.0
+info:
+  title: Api
+  version: 0.1.0
+  description: D-Core Shadow Admin OS API
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: dashboard
+    description: Command center dashboard
+  - name: projects
+    description: Project registry
+  - name: subAdmins
+    description: Sub-admin registry
+  - name: modules
+    description: Module factory
+  - name: hubs
+    description: Hub manager
+  - name: tasks
+    description: Task management
+  - name: chatVault
+    description: Chat knowledge vault
+  - name: transferBlocks
+    description: Transfer blocks (DCORE control index)
+  - name: risks
+    description: Risk/conflict/missing auditor
+  - name: backlog
+    description: Development backlog
+  - name: lessons
+    description: Lessons and self-improvement log
+  - name: integrations
+    description: Integration manager
+  - name: automationLogs
+    description: Automation engine logs
+  - name: masterIndex
+    description: Master index
+  - name: buckets
+    description: D-Core buckets
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /dashboard/summary:
+    get:
+      operationId: getDashboardSummary
+      tags: [dashboard]
+      summary: Get overall system summary
+      responses:
+        "200":
+          description: Dashboard summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardSummary"
+
+  /dashboard/automation-status:
+    get:
+      operationId: getAutomationStatus
+      tags: [dashboard]
+      summary: Get automation engine status
+      responses:
+        "200":
+          description: Automation status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AutomationStatus"
+
+  /dashboard/next-actions:
+    get:
+      operationId: getNextActions
+      tags: [dashboard]
+      summary: Get auto-generated next actions
+      responses:
+        "200":
+          description: List of next actions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/NextAction"
+
+  /dashboard/project-health:
+    get:
+      operationId: getProjectHealth
+      tags: [dashboard]
+      summary: Get health overview of all projects
+      responses:
+        "200":
+          description: Project health list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ProjectHealth"
+
+  /projects:
+    get:
+      operationId: listProjects
+      tags: [projects]
+      summary: List all projects
+      parameters:
+        - name: bucket
+          in: query
+          schema:
+            type: string
+        - name: status
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Project list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Project"
+    post:
+      operationId: createProject
+      tags: [projects]
+      summary: Create a project
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProjectInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Project"
+
+  /projects/{id}:
+    get:
+      operationId: getProject
+      tags: [projects]
+      summary: Get a project by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Project
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Project"
+        "404":
+          description: Not found
+    patch:
+      operationId: updateProject
+      tags: [projects]
+      summary: Update a project
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProjectUpdate"
+      responses:
+        "200":
+          description: Updated project
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Project"
+    delete:
+      operationId: deleteProject
+      tags: [projects]
+      summary: Delete a project
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /sub-admins:
+    get:
+      operationId: listSubAdmins
+      tags: [subAdmins]
+      summary: List all sub-admins
+      responses:
+        "200":
+          description: Sub-admin list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SubAdmin"
+    post:
+      operationId: createSubAdmin
+      tags: [subAdmins]
+      summary: Create a sub-admin
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SubAdminInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SubAdmin"
+
+  /sub-admins/{id}:
+    get:
+      operationId: getSubAdmin
+      tags: [subAdmins]
+      summary: Get a sub-admin by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: SubAdmin
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SubAdmin"
+    patch:
+      operationId: updateSubAdmin
+      tags: [subAdmins]
+      summary: Update a sub-admin
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SubAdminUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SubAdmin"
+
+  /modules:
+    get:
+      operationId: listModules
+      tags: [modules]
+      summary: List all modules
+      parameters:
+        - name: projectId
+          in: query
+          schema:
+            type: integer
+        - name: status
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Module list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Module"
+    post:
+      operationId: createModule
+      tags: [modules]
+      summary: Create a module
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ModuleInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Module"
+
+  /modules/{id}:
+    get:
+      operationId: getModule
+      tags: [modules]
+      summary: Get a module by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Module
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Module"
+    patch:
+      operationId: updateModule
+      tags: [modules]
+      summary: Update a module
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ModuleUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Module"
+
+  /hubs:
+    get:
+      operationId: listHubs
+      tags: [hubs]
+      summary: List all hubs
+      responses:
+        "200":
+          description: Hub list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Hub"
+    post:
+      operationId: createHub
+      tags: [hubs]
+      summary: Create a hub
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/HubInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Hub"
+
+  /hubs/{id}:
+    patch:
+      operationId: updateHub
+      tags: [hubs]
+      summary: Update a hub
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/HubUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Hub"
+
+  /tasks:
+    get:
+      operationId: listTasks
+      tags: [tasks]
+      summary: List all tasks
+      parameters:
+        - name: projectId
+          in: query
+          schema:
+            type: integer
+        - name: assigneeId
+          in: query
+          schema:
+            type: integer
+        - name: status
+          in: query
+          schema:
+            type: string
+        - name: priority
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Task list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Task"
+    post:
+      operationId: createTask
+      tags: [tasks]
+      summary: Create a task
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TaskInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Task"
+
+  /tasks/{id}:
+    patch:
+      operationId: updateTask
+      tags: [tasks]
+      summary: Update a task
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TaskUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Task"
+    delete:
+      operationId: deleteTask
+      tags: [tasks]
+      summary: Delete a task
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /chat-vault:
+    get:
+      operationId: listChatEntries
+      tags: [chatVault]
+      summary: List chat knowledge vault entries
+      parameters:
+        - name: bucket
+          in: query
+          schema:
+            type: string
+        - name: search
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Chat entry list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ChatEntry"
+    post:
+      operationId: createChatEntry
+      tags: [chatVault]
+      summary: Create a chat vault entry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChatEntryInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatEntry"
+
+  /chat-vault/{id}:
+    get:
+      operationId: getChatEntry
+      tags: [chatVault]
+      summary: Get a chat vault entry
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Chat entry
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatEntry"
+    patch:
+      operationId: updateChatEntry
+      tags: [chatVault]
+      summary: Update a chat vault entry
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChatEntryUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatEntry"
+
+  /transfer-blocks:
+    get:
+      operationId: listTransferBlocks
+      tags: [transferBlocks]
+      summary: List transfer blocks (DCORE control index)
+      parameters:
+        - name: bucket
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Transfer block list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TransferBlock"
+    post:
+      operationId: createTransferBlock
+      tags: [transferBlocks]
+      summary: Create a transfer block
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TransferBlockInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TransferBlock"
+
+  /transfer-blocks/{id}:
+    get:
+      operationId: getTransferBlock
+      tags: [transferBlocks]
+      summary: Get a transfer block
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Transfer block
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TransferBlock"
+    patch:
+      operationId: updateTransferBlock
+      tags: [transferBlocks]
+      summary: Update a transfer block
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TransferBlockUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TransferBlock"
+
+  /risks:
+    get:
+      operationId: listRisks
+      tags: [risks]
+      summary: List risks, conflicts, and missing info items
+      parameters:
+        - name: type
+          in: query
+          schema:
+            type: string
+            enum: [risk, conflict, missing]
+        - name: severity
+          in: query
+          schema:
+            type: string
+        - name: projectId
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Risk/audit items
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/RiskItem"
+    post:
+      operationId: createRisk
+      tags: [risks]
+      summary: Create a risk/conflict/missing item
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RiskInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RiskItem"
+
+  /risks/{id}:
+    patch:
+      operationId: updateRisk
+      tags: [risks]
+      summary: Update a risk item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RiskUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RiskItem"
+
+  /risks/audit-summary:
+    get:
+      operationId: getAuditSummary
+      tags: [risks]
+      summary: Get audit summary counts by type and severity
+      responses:
+        "200":
+          description: Audit summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuditSummary"
+
+  /backlog:
+    get:
+      operationId: listBacklogItems
+      tags: [backlog]
+      summary: List development backlog items
+      parameters:
+        - name: projectId
+          in: query
+          schema:
+            type: integer
+        - name: sprint
+          in: query
+          schema:
+            type: string
+        - name: status
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Backlog items
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/BacklogItem"
+    post:
+      operationId: createBacklogItem
+      tags: [backlog]
+      summary: Create a backlog item
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BacklogItemInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BacklogItem"
+
+  /backlog/{id}:
+    patch:
+      operationId: updateBacklogItem
+      tags: [backlog]
+      summary: Update a backlog item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BacklogItemUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BacklogItem"
+
+  /lessons:
+    get:
+      operationId: listLessons
+      tags: [lessons]
+      summary: List lessons and self-improvement entries
+      responses:
+        "200":
+          description: Lessons list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Lesson"
+    post:
+      operationId: createLesson
+      tags: [lessons]
+      summary: Create a lesson entry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LessonInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Lesson"
+
+  /lessons/{id}:
+    patch:
+      operationId: updateLesson
+      tags: [lessons]
+      summary: Update a lesson
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LessonUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Lesson"
+
+  /integrations:
+    get:
+      operationId: listIntegrations
+      tags: [integrations]
+      summary: List all integrations
+      responses:
+        "200":
+          description: Integration list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Integration"
+    post:
+      operationId: createIntegration
+      tags: [integrations]
+      summary: Create an integration entry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/IntegrationInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Integration"
+
+  /integrations/{id}:
+    patch:
+      operationId: updateIntegration
+      tags: [integrations]
+      summary: Update an integration
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/IntegrationUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Integration"
+
+  /automation-logs:
+    get:
+      operationId: listAutomationLogs
+      tags: [automationLogs]
+      summary: List automation engine logs
+      parameters:
+        - name: engine
+          in: query
+          schema:
+            type: string
+        - name: status
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Log list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AutomationLog"
+    post:
+      operationId: createAutomationLog
+      tags: [automationLogs]
+      summary: Create an automation log entry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AutomationLogInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AutomationLog"
+
+  /master-index:
+    get:
+      operationId: listMasterIndex
+      tags: [masterIndex]
+      summary: List all master index entries
+      parameters:
+        - name: bucket
+          in: query
+          schema:
+            type: string
+        - name: entityType
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Master index entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MasterIndexEntry"
+
+  /master-index/stats:
+    get:
+      operationId: getMasterIndexStats
+      tags: [masterIndex]
+      summary: Get master index stats by bucket
+      responses:
+        "200":
+          description: Master index stats
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/BucketStat"
+
+  /buckets:
+    get:
+      operationId: listBuckets
+      tags: [buckets]
+      summary: List all D-Core buckets with stats
+      responses:
+        "200":
+          description: Bucket list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Bucket"
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+
+    DashboardSummary:
+      type: object
+      required: [totalProjects, activeProjects, totalTasks, openTasks, openRisks, openConflicts, missingInfo, automationHealth, lastAutoRun]
+      properties:
+        totalProjects:
+          type: integer
+        activeProjects:
+          type: integer
+        totalTasks:
+          type: integer
+        openTasks:
+          type: integer
+        openRisks:
+          type: integer
+        openConflicts:
+          type: integer
+        missingInfo:
+          type: integer
+        automationHealth:
+          type: string
+          enum: [healthy, degraded, offline]
+        lastAutoRun:
+          type: string
+        totalSubAdmins:
+          type: integer
+        totalModules:
+          type: integer
+        chatEntriesCount:
+          type: integer
+        transferBlocksCount:
+          type: integer
+
+    AutomationStatus:
+      type: object
+      required: [engines]
+      properties:
+        engines:
+          type: array
+          items:
+            $ref: "#/components/schemas/AutomationEngine"
+
+    AutomationEngine:
+      type: object
+      required: [name, status, lastRun, nextRun, executionsToday]
+      properties:
+        name:
+          type: string
+        status:
+          type: string
+          enum: [running, idle, error, disabled]
+        lastRun:
+          type: string
+        nextRun:
+          type: string
+        executionsToday:
+          type: integer
+        description:
+          type: string
+
+    NextAction:
+      type: object
+      required: [id, title, priority, source, bucket]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        priority:
+          type: string
+          enum: [critical, high, medium, low]
+        source:
+          type: string
+        bucket:
+          type: string
+        linkedEntityType:
+          type: ["string", "null"]
+        linkedEntityId:
+          type: ["integer", "null"]
+        autoGenerated:
+          type: boolean
+
+    ProjectHealth:
+      type: object
+      required: [projectId, name, health, bucket, completionPct, blockers]
+      properties:
+        projectId:
+          type: integer
+        name:
+          type: string
+        health:
+          type: string
+          enum: [green, yellow, red]
+        bucket:
+          type: string
+        completionPct:
+          type: integer
+        blockers:
+          type: integer
+        subAdminName:
+          type: ["string", "null"]
+
+    Project:
+      type: object
+      required: [id, name, bucket, status, health, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        description:
+          type: ["string", "null"]
+        bucket:
+          type: string
+        status:
+          type: string
+          enum: [planning, active, paused, completed, archived]
+        health:
+          type: string
+          enum: [green, yellow, red]
+        subAdminId:
+          type: ["integer", "null"]
+        subAdminName:
+          type: ["string", "null"]
+        completionPct:
+          type: integer
+        priority:
+          type: string
+          enum: [critical, high, medium, low]
+        tags:
+          type: array
+          items:
+            type: string
+        createdAt:
+          type: string
+        updatedAt:
+          type: ["string", "null"]
+
+    ProjectInput:
+      type: object
+      required: [name, bucket, status, priority]
+      properties:
+        name:
+          type: string
+          minLength: 1
+        description:
+          type: string
+        bucket:
+          type: string
+        status:
+          type: string
+        health:
+          type: string
+        subAdminId:
+          type: integer
+        priority:
+          type: string
+        tags:
+          type: array
+          items:
+            type: string
+
+    ProjectUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        bucket:
+          type: string
+        status:
+          type: string
+        health:
+          type: string
+        subAdminId:
+          type: integer
+        completionPct:
+          type: integer
+        priority:
+          type: string
+        tags:
+          type: array
+          items:
+            type: string
+
+    SubAdmin:
+      type: object
+      required: [id, name, role, status, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        role:
+          type: string
+        status:
+          type: string
+          enum: [active, inactive, suspended]
+        assignedBuckets:
+          type: array
+          items:
+            type: string
+        assignedProjectIds:
+          type: array
+          items:
+            type: integer
+        capabilities:
+          type: array
+          items:
+            type: string
+        performanceScore:
+          type: ["integer", "null"]
+        createdAt:
+          type: string
+
+    SubAdminInput:
+      type: object
+      required: [name, role]
+      properties:
+        name:
+          type: string
+        role:
+          type: string
+        status:
+          type: string
+        assignedBuckets:
+          type: array
+          items:
+            type: string
+        capabilities:
+          type: array
+          items:
+            type: string
+
+    SubAdminUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        role:
+          type: string
+        status:
+          type: string
+        assignedBuckets:
+          type: array
+          items:
+            type: string
+        capabilities:
+          type: array
+          items:
+            type: string
+        performanceScore:
+          type: integer
+
+    Module:
+      type: object
+      required: [id, name, type, status, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        type:
+          type: string
+        description:
+          type: ["string", "null"]
+        status:
+          type: string
+          enum: [concept, in_development, testing, deployed, deprecated]
+        projectId:
+          type: ["integer", "null"]
+        projectName:
+          type: ["string", "null"]
+        version:
+          type: ["string", "null"]
+        autoEnabled:
+          type: boolean
+        createdAt:
+          type: string
+
+    ModuleInput:
+      type: object
+      required: [name, type, status]
+      properties:
+        name:
+          type: string
+        type:
+          type: string
+        description:
+          type: string
+        status:
+          type: string
+        projectId:
+          type: integer
+        version:
+          type: string
+        autoEnabled:
+          type: boolean
+
+    ModuleUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        type:
+          type: string
+        description:
+          type: string
+        status:
+          type: string
+        projectId:
+          type: integer
+        version:
+          type: string
+        autoEnabled:
+          type: boolean
+
+    Hub:
+      type: object
+      required: [id, name, bucket, status, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        bucket:
+          type: string
+        description:
+          type: ["string", "null"]
+        status:
+          type: string
+          enum: [active, building, paused, archived]
+        subAdminId:
+          type: ["integer", "null"]
+        subAdminName:
+          type: ["string", "null"]
+        linkedProjectIds:
+          type: array
+          items:
+            type: integer
+        createdAt:
+          type: string
+
+    HubInput:
+      type: object
+      required: [name, bucket, status]
+      properties:
+        name:
+          type: string
+        bucket:
+          type: string
+        description:
+          type: string
+        status:
+          type: string
+        subAdminId:
+          type: integer
+        linkedProjectIds:
+          type: array
+          items:
+            type: integer
+
+    HubUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        bucket:
+          type: string
+        description:
+          type: string
+        status:
+          type: string
+        subAdminId:
+          type: integer
+        linkedProjectIds:
+          type: array
+          items:
+            type: integer
+
+    Task:
+      type: object
+      required: [id, title, status, priority, createdAt]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: ["string", "null"]
+        status:
+          type: string
+          enum: [todo, in_progress, blocked, done, cancelled]
+        priority:
+          type: string
+          enum: [critical, high, medium, low]
+        projectId:
+          type: ["integer", "null"]
+        projectName:
+          type: ["string", "null"]
+        assigneeId:
+          type: ["integer", "null"]
+        assigneeName:
+          type: ["string", "null"]
+        bucket:
+          type: ["string", "null"]
+        dueDate:
+          type: ["string", "null"]
+        autoGenerated:
+          type: boolean
+        createdAt:
+          type: string
+
+    TaskInput:
+      type: object
+      required: [title, status, priority]
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        status:
+          type: string
+        priority:
+          type: string
+        projectId:
+          type: integer
+        assigneeId:
+          type: integer
+        bucket:
+          type: string
+        dueDate:
+          type: string
+        autoGenerated:
+          type: boolean
+
+    TaskUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        status:
+          type: string
+        priority:
+          type: string
+        projectId:
+          type: integer
+        assigneeId:
+          type: integer
+        bucket:
+          type: string
+        dueDate:
+          type: string
+
+    ChatEntry:
+      type: object
+      required: [id, title, bucket, sourceType, reliabilityScore, completenessScore, createdAt]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        content:
+          type: ["string", "null"]
+        bucket:
+          type: string
+        sourceType:
+          type: string
+          enum: [chatgpt, manual, auto_extracted]
+        sourceTrace:
+          type: ["string", "null"]
+        reliabilityScore:
+          type: integer
+        completenessScore:
+          type: integer
+        tags:
+          type: array
+          items:
+            type: string
+        linkedProjectIds:
+          type: array
+          items:
+            type: integer
+        autoClassified:
+          type: boolean
+        createdAt:
+          type: string
+
+    ChatEntryInput:
+      type: object
+      required: [title, bucket, sourceType]
+      properties:
+        title:
+          type: string
+        content:
+          type: string
+        bucket:
+          type: string
+        sourceType:
+          type: string
+        sourceTrace:
+          type: string
+        reliabilityScore:
+          type: integer
+        completenessScore:
+          type: integer
+        tags:
+          type: array
+          items:
+            type: string
+        linkedProjectIds:
+          type: array
+          items:
+            type: integer
+        autoClassified:
+          type: boolean
+
+    ChatEntryUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+        content:
+          type: string
+        bucket:
+          type: string
+        reliabilityScore:
+          type: integer
+        completenessScore:
+          type: integer
+        tags:
+          type: array
+          items:
+            type: string
+        linkedProjectIds:
+          type: array
+          items:
+            type: integer
+
+    TransferBlock:
+      type: object
+      required: [id, blockId, title, bucket, status, createdAt]
+      properties:
+        id:
+          type: integer
+        blockId:
+          type: string
+        title:
+          type: string
+        content:
+          type: ["string", "null"]
+        bucket:
+          type: string
+        status:
+          type: string
+          enum: [active, archived, superseded]
+        scalVersion:
+          type: ["string", "null"]
+        linkedChatEntryIds:
+          type: array
+          items:
+            type: integer
+        linkedProjectIds:
+          type: array
+          items:
+            type: integer
+        autoGenerated:
+          type: boolean
+        createdAt:
+          type: string
+        updatedAt:
+          type: ["string", "null"]
+
+    TransferBlockInput:
+      type: object
+      required: [blockId, title, bucket, status]
+      properties:
+        blockId:
+          type: string
+        title:
+          type: string
+        content:
+          type: string
+        bucket:
+          type: string
+        status:
+          type: string
+        scalVersion:
+          type: string
+        linkedChatEntryIds:
+          type: array
+          items:
+            type: integer
+        linkedProjectIds:
+          type: array
+          items:
+            type: integer
+        autoGenerated:
+          type: boolean
+
+    TransferBlockUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+        content:
+          type: string
+        bucket:
+          type: string
+        status:
+          type: string
+        scalVersion:
+          type: string
+        linkedChatEntryIds:
+          type: array
+          items:
+            type: integer
+        linkedProjectIds:
+          type: array
+          items:
+            type: integer
+
+    RiskItem:
+      type: object
+      required: [id, title, type, severity, status, createdAt]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: ["string", "null"]
+        type:
+          type: string
+          enum: [risk, conflict, missing]
+        severity:
+          type: string
+          enum: [critical, high, medium, low]
+        status:
+          type: string
+          enum: [open, mitigated, resolved, accepted]
+        projectId:
+          type: ["integer", "null"]
+        projectName:
+          type: ["string", "null"]
+        bucket:
+          type: ["string", "null"]
+        autoDetected:
+          type: boolean
+        resolution:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    RiskInput:
+      type: object
+      required: [title, type, severity, status]
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        type:
+          type: string
+        severity:
+          type: string
+        status:
+          type: string
+        projectId:
+          type: integer
+        bucket:
+          type: string
+        autoDetected:
+          type: boolean
+        resolution:
+          type: string
+
+    RiskUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        severity:
+          type: string
+        status:
+          type: string
+        resolution:
+          type: string
+
+    AuditSummary:
+      type: object
+      required: [totalOpen, risks, conflicts, missing, bySeverity]
+      properties:
+        totalOpen:
+          type: integer
+        risks:
+          type: integer
+        conflicts:
+          type: integer
+        missing:
+          type: integer
+        bySeverity:
+          type: object
+          properties:
+            critical:
+              type: integer
+            high:
+              type: integer
+            medium:
+              type: integer
+            low:
+              type: integer
+
+    BacklogItem:
+      type: object
+      required: [id, title, type, status, priority, createdAt]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: ["string", "null"]
+        type:
+          type: string
+          enum: [feature, bug, improvement, research, automation]
+        status:
+          type: string
+          enum: [backlog, sprint, in_progress, done, blocked]
+        priority:
+          type: string
+          enum: [critical, high, medium, low]
+        projectId:
+          type: ["integer", "null"]
+        projectName:
+          type: ["string", "null"]
+        sprint:
+          type: ["string", "null"]
+        storyPoints:
+          type: ["integer", "null"]
+        autoGenerated:
+          type: boolean
+        createdAt:
+          type: string
+
+    BacklogItemInput:
+      type: object
+      required: [title, type, status, priority]
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        type:
+          type: string
+        status:
+          type: string
+        priority:
+          type: string
+        projectId:
+          type: integer
+        sprint:
+          type: string
+        storyPoints:
+          type: integer
+        autoGenerated:
+          type: boolean
+
+    BacklogItemUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        type:
+          type: string
+        status:
+          type: string
+        priority:
+          type: string
+        projectId:
+          type: integer
+        sprint:
+          type: string
+        storyPoints:
+          type: integer
+
+    Lesson:
+      type: object
+      required: [id, title, category, impact, createdAt]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        content:
+          type: ["string", "null"]
+        category:
+          type: string
+          enum: [process, technical, communication, decision, automation, other]
+        impact:
+          type: string
+          enum: [high, medium, low]
+        appliedAt:
+          type: ["string", "null"]
+        linkedProjectId:
+          type: ["integer", "null"]
+        autoExtracted:
+          type: boolean
+        createdAt:
+          type: string
+
+    LessonInput:
+      type: object
+      required: [title, category, impact]
+      properties:
+        title:
+          type: string
+        content:
+          type: string
+        category:
+          type: string
+        impact:
+          type: string
+        linkedProjectId:
+          type: integer
+        autoExtracted:
+          type: boolean
+
+    LessonUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+        content:
+          type: string
+        category:
+          type: string
+        impact:
+          type: string
+        appliedAt:
+          type: string
+        linkedProjectId:
+          type: integer
+
+    Integration:
+      type: object
+      required: [id, name, service, status, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        service:
+          type: string
+          enum: [google_drive, openai, notion, github, replit, website, custom]
+        status:
+          type: string
+          enum: [connected, pending, error, placeholder]
+        description:
+          type: ["string", "null"]
+        configuredAt:
+          type: ["string", "null"]
+        lastSyncAt:
+          type: ["string", "null"]
+        autoEnabled:
+          type: boolean
+        createdAt:
+          type: string
+
+    IntegrationInput:
+      type: object
+      required: [name, service, status]
+      properties:
+        name:
+          type: string
+        service:
+          type: string
+        status:
+          type: string
+        description:
+          type: string
+        autoEnabled:
+          type: boolean
+
+    IntegrationUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        service:
+          type: string
+        status:
+          type: string
+        description:
+          type: string
+        autoEnabled:
+          type: boolean
+        lastSyncAt:
+          type: string
+
+    AutomationLog:
+      type: object
+      required: [id, engine, action, status, timestamp]
+      properties:
+        id:
+          type: integer
+        engine:
+          type: string
+        action:
+          type: string
+        status:
+          type: string
+          enum: [success, error, warning, info]
+        message:
+          type: ["string", "null"]
+        entityType:
+          type: ["string", "null"]
+        entityId:
+          type: ["integer", "null"]
+        duration:
+          type: ["integer", "null"]
+        timestamp:
+          type: string
+
+    AutomationLogInput:
+      type: object
+      required: [engine, action, status]
+      properties:
+        engine:
+          type: string
+        action:
+          type: string
+        status:
+          type: string
+        message:
+          type: string
+        entityType:
+          type: string
+        entityId:
+          type: integer
+        duration:
+          type: integer
+
+    MasterIndexEntry:
+      type: object
+      required: [id, entityType, entityId, title, bucket, createdAt]
+      properties:
+        id:
+          type: integer
+        entityType:
+          type: string
+        entityId:
+          type: integer
+        title:
+          type: string
+        bucket:
+          type: string
+        tags:
+          type: array
+          items:
+            type: string
+        status:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    BucketStat:
+      type: object
+      required: [bucket, totalEntries, projects, tasks, risks, chatEntries]
+      properties:
+        bucket:
+          type: string
+        totalEntries:
+          type: integer
+        projects:
+          type: integer
+        tasks:
+          type: integer
+        risks:
+          type: integer
+        chatEntries:
+          type: integer
+
+    Bucket:
+      type: object
+      required: [id, name, slug, description, health, projectCount, taskCount, riskCount]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        slug:
+          type: string
+        description:
+          type: string
+        health:
+          type: string
+          enum: [green, yellow, red, inactive]
+        projectCount:
+          type: integer
+        taskCount:
+          type: integer
+        riskCount:
+          type: integer
+        subAdminName:
+          type: ["string", "null"]
+        lastActivity:
+          type: ["string", "null"]

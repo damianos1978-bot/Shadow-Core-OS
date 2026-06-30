@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "-oja20F4_4cZb_AYYY3Rk"
+uri = "file://dcore-shadow-admin-os_migration.zip"
+type = "unspecified"
+title = "dcore-shadow-admin-os_migration.zip"
